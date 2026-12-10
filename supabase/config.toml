@@ -1,0 +1,4 @@
+project_id = "lostlens"
+
+[functions.agents-run]
+verify_jwt = true

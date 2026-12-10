@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-soft text-navy;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white shadow-soft hover:bg-primary-dark active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply btn bg-ice text-deep border border-soft/60 hover:bg-sky active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn text-deep hover:bg-ice;
+  }
+  .btn-danger {
+    @apply btn bg-error text-white hover:brightness-95 active:scale-[0.98];
+  }
+  .input {
+    @apply w-full rounded-xl border border-soft/80 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-ink/40 shadow-sm transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-navy;
+  }
+  .card {
+    @apply rounded-2xl border border-soft/50 bg-white shadow-card;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .section-pad {
+    @apply px-4 py-16 sm:px-6 lg:px-8;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-xl bg-sky/50;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/70 to-transparent;
+  }
+}
